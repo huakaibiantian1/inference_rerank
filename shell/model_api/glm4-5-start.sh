@@ -1,0 +1,1 @@
+NNODES=1 GPUS_PER_NODE=8 work_dir=/mnt/afs/yaotiankuo/agents/fc_workspace model_dir=/mnt/afs/share_data/qinshenghao/models/zai-org/GLM-4.5 served_model_name=zai-org/GLM-4.5 bash /mnt/afs/chenzixuan/workspace/Project/250822_websearch/Search_evaluation/shell/model_api/start_api.sh

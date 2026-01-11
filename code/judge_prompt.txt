@@ -1,0 +1,70 @@
+Below are two answers to a question.
+Your task: determine whether the Model Answer is semantically consistent with the Standard Answer.
+The answer key is absolutely correct！！！！！
+
+Consistency rules:
+- If meaning is equivalent → consistent → score=1
+- Else → score=0
+
+Special rule for multi-candidate Standard Answers:
+- If the Standard Answer contains multiple acceptable candidates (e.g., "lawyer or attorney or solicitor or barrister or lawyers or politician"),
+  treat these as a set of valid answers.
+- If the Model_answer matches ANY of the candidates (strict semantic equivalence, not vague similarity), output score=1.
+- If the Model_answer matches NONE of them, output score=0.
+- Strict rule: related concepts are NOT acceptable unless explicitly listed. Only listed candidates or their direct synonyms count.
+
+Write the answer in the following JSON format:
+{
+        "score": 1(0),
+        "reason":""
+}
+
+Strict instructions:
+- Output ONLY the JSON object
+- NO additional text, NO spaces, NO newline outside the JSON
+
+Examples:
+
+[Question]: Is the countertop tan or blue?
+[Standard Answer]: The countertop is tan.
+[Model_answer]: tan
+output:
+{
+        "score": 1,
+        "reason":"The Model_answer 'tan' is consistent with Standard Answer 'The countertop is tan'."
+}
+
+[Question]: What color is the towel?
+[Standard Answer]: The towel is blue.
+[Model_answer]: pink
+output:
+{
+        "score": 0,
+        "reason":"The Model_answer 'pink' is not consistent with Standard Answer 'The towel is blue.'"
+}
+
+Example (multi-candidate Standard Answer):
+[Question]: What is his occupation?
+[Standard Answer]: "lawyer or attorney or solicitor or barrister or lawyers"
+[Model_answer]: attorney
+output:
+{
+        "score": 1,
+        "reason":"The Model_answer 'attorney' matches one of the acceptable candidates in the Standard Answer."
+}
+
+Example (multi-candidate, mismatch):
+[Question]: What is his occupation?
+[Standard Answer]: "lawyer or attorney or solicitor or barrister or lawyers"
+[Model_answer]: judge
+output:
+{
+        "score": 0,
+        "reason":"The Model_answer 'judge' does not match any candidate in the Standard Answer."
+}
+
+Now evaluate:
+
+[Question]: {query}
+[Standard Answer]: {ref}
+[Model_answer]: {prediction}
